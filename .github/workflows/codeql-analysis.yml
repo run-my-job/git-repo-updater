@@ -1,15 +1,10 @@
 name: "CodeQL"
 
-on:
-  push:
-    branches: [ "main" ]
-  schedule:
-    - cron: '38 0 * * 5'
-
+on: push
 jobs:
   analyze:
     name: Analyze
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     permissions:
       actions: read
       contents: read
@@ -19,16 +14,16 @@ jobs:
       fail-fast: false
 
     steps:
-    - name: Checkout repository
-      uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-    - name: Initialize CodeQL
-      uses: github/codeql-action/init@v3
-      with:
-        languages: 'python'
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: 'python'
 
-    - name: Autobuild
-      uses: github/codeql-action/autobuild@v3
+      - name: Autobuild
+        uses: github/codeql-action/autobuild@v3
 
-    - name: Perform CodeQL Analysis
-      uses: github/codeql-action/analyze@v3
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v3
